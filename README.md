@@ -36,8 +36,8 @@ and how to report a problem, and [AGENTS.md](AGENTS.md) for the rules agents wor
 - `agent/lib/provider.ts` — two modes, never mixed: loopback sidecar + per-run key, or (deployed) a real
   API key with no base URL. Anything else refuses to start.
 - `agent/tools/*.ts` — `disableTool()` for `bash`, `read_file`, `write_file`, `agent`, `web_fetch`,
-  `web_search`. eve 0.79 has no `task_cancel` slot to disable. `test/surface.test.ts` asserts `eve info --json`
-  lists no tools, so an eve bump that ships a new default tool fails CI.
+  `web_search`, `task_cancel`. `test/surface.test.ts` asserts `eve info --json` lists exactly the allow-list
+  (`load_skill`), so an eve bump that ships a new default tool fails CI.
 - `agent/sandbox/sandbox.ts` — pinned to just-bash (no native processes) since the root never drives it.
 - `agent/lib/grant.ts` — D13: refuse holon work whose worst-case duration
   (`timeout × (requeues+1) + pause × requeues` + 10 min) outlives the OAuth grant, so holon never refreshes
