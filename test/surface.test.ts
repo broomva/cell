@@ -12,11 +12,14 @@ import { join } from "node:path";
 
 const ROOT = join(import.meta.dir, "..");
 
-/** Built-ins the root must never have: shell, files, self-copies, egress, background-task control. */
-export const DISABLED = ["bash", "read_file", "write_file", "agent", "web_fetch", "web_search", "task_cancel"] as const;
+/** Built-ins the root must never have: shell, files, self-copies, egress. */
+export const DISABLED = ["bash", "read_file", "write_file", "agent", "web_fetch", "web_search"] as const;
 
-/** Every tool the root may expose. load_skill adds no execution surface; S4's handback skill needs it. */
-export const ALLOWED = ["load_skill"] as const;
+/**
+ * eve 0.79 reports no model-facing tools. It retired `load_skill` and the `task_cancel` slot
+ * (those names now live under the eve namespace, which `eve info` does not list here).
+ */
+export const ALLOWED = [] as const;
 
 function eveInfo(): { tools: string[] } {
 	const proc = Bun.spawnSync([join(ROOT, "node_modules/.bin/eve"), "info", "--json"], {
