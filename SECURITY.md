@@ -30,3 +30,7 @@ real API key and the provider's `api` mode only. This repository is private by d
 
 `bun run audit` ignores GHSA-hp3w-g68c-fv3c (sprintf-js, moderate, no fixed release), reached only through
 just-bash, the sandbox the root agent never drives. Revisit when sprintf-js ships a fix or just-bash drops it.
+
+`overrides` pins `undici` to 8.14.0, above the 8.12.2 advisory floor (eve and `@ai-sdk/provider-utils` would
+otherwise resolve older releases), and `fast-xml-parser` to 5.12.1, past GHSA-474x-hrwr-fgx4 (`<=5.11.2`) and
+GHSA-7cfw-w2rf-f3jc (`<=5.12.0`). just-bash's range still allows 5.11.2, so the override is what keeps it out.

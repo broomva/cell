@@ -42,6 +42,7 @@
 		"node": "24.x"
 	},
 	"overrides": {
-		"undici": "8.11.2"
+		"fast-xml-parser": "5.12.1",
+		"undici": "8.14.0"
 	}
 }

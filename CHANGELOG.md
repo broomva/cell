@@ -5,6 +5,11 @@ and the project uses [Semantic Versioning](https://semver.org/) once it has a re
 
 ## [Unreleased]
 
+### Security
+
+- Pin `undici` to 8.14.0 (above the 8.12.2 advisory floor) and `fast-xml-parser` to 5.12.1
+  (GHSA-474x-hrwr-fgx4, GHSA-7cfw-w2rf-f3jc). The sprintf-js ignore is unchanged.
+
 ### Added
 
 - S1: the template runs on `holon sidecar` (eve 0.67.2). Two-mode provider, root agent without shell, files,
