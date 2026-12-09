@@ -26,22 +26,23 @@
 		"hooks:install": "git config core.hooksPath .githooks"
 	},
 	"dependencies": {
-		"@ai-sdk/anthropic": "4.0.72",
-		"ai": "7.0.105",
-		"eve": "0.67.2",
-		"just-bash": "3.6.0",
+		"@ai-sdk/anthropic": "4.0.79",
+		"ai": "7.0.140",
+		"eve": "0.79.0",
+		"just-bash": "3.6.1",
 		"zod": "4.6.7"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.5.15",
-		"@types/bun": "1.4.3",
-		"@types/node": "26.6.5",
+		"@biomejs/biome": "2.6.8",
+		"@types/bun": "1.4.4",
+		"@types/node": "26.6.6",
 		"typescript": "7.0.2"
 	},
 	"engines": {
 		"node": "24.x"
 	},
 	"overrides": {
-		"undici": "8.11.2"
+		"fast-xml-parser": "5.12.1",
+		"undici": "8.14.0"
 	}
 }

@@ -5,6 +5,18 @@ and the project uses [Semantic Versioning](https://semver.org/) once it has a re
 
 ## [Unreleased]
 
+### Security
+
+- Pin `undici` to 8.14.0 (above the 8.12.2 advisory floor) and `fast-xml-parser` to 5.12.1
+  (GHSA-474x-hrwr-fgx4, GHSA-7cfw-w2rf-f3jc). The sprintf-js ignore is unchanged.
+
+### Changed
+
+- Roll up the open Dependabot patch and minor bumps: Biome 2.6.8, just-bash 3.6.1, `@types/node` 26.6.6,
+  `@types/bun` 1.4.4, `@ai-sdk/anthropic` 4.0.79, `ai` 7.0.140, and eve 0.79.0.
+- eve 0.79.0 has no `task_cancel` slot and reports no model-facing tools (`load_skill` was retired).
+  The disable file is gone and the surface test expects an empty tool list.
+
 ### Added
 
 - S1: the template runs on `holon sidecar` (eve 0.67.2). Two-mode provider, root agent without shell, files,
