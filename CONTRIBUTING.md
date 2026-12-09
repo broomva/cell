@@ -15,16 +15,16 @@ bun run doctor         # holon on PATH, verify-auth, sidecar smoke, PreToolUse g
 A change is done when **`bun run verify` exits 0** and the PR's `## Verification` section quotes its
 `mutate: N/N killed` line:
 
-| Step         | What it refuses                                                                                                                                    |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `typecheck`  | type errors (`tsc`, strict)                                                                                                                        |
-| `lint`       | anything `biome ci` reports, formatting included. Errors on explicit `any`, `@ts-ignore`, focused or skipped tests, `console` in `agent/`          |
-| `test`       | a failing test, or coverage under the floor in `bunfig.toml`. Every module in `agent/lib` and `scripts/lib` is loaded, so an untested one shows up |
-| `grep-gate`  | `ANTHROPIC_` or a computed environment read in `agent/` outside the provider; a test reading the real key                                          |
-| `audit`      | a known advisory in the dependency tree (one documented ignore, see SECURITY.md)                                                                   |
-| `build:fake` | an app eve cannot compile                                                                                                                          |
-| `mutate`     | a mutant in `scripts/lib/mutants.ts` that the one test it names does not catch with a failed assertion                                             |
-| `slop`       | the diff rules below, against `origin/main`                                                                                                        |
+| Step | What it refuses |
+|---|---|
+| `typecheck` | type errors (`tsc`, strict) |
+| `lint` | anything `biome ci` reports, formatting included. Errors on explicit `any`, `@ts-ignore`, focused or skipped tests, `console` in `agent/` |
+| `test` | a failing test, or coverage under the floor in `bunfig.toml`. Every module in `agent/lib` and `scripts/lib` is loaded, so an untested one shows up |
+| `grep-gate` | `ANTHROPIC_` or a computed environment read in `agent/` outside the provider; a test reading the real key |
+| `audit` | a known advisory in the dependency tree (one documented ignore, see SECURITY.md) |
+| `build:fake` | an app eve cannot compile |
+| `mutate` | a mutant in `scripts/lib/mutants.ts` that the one test it names does not catch with a failed assertion |
+| `slop` | the diff rules below, against `origin/main` |
 
 Anything on the model path also needs live evidence: `bun run eval` (runs on the subscription through
 `holon sidecar`; never in CI). Paste its tail.

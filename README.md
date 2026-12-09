@@ -9,14 +9,14 @@ Never deploy the sidecar path, never put it on a shared host, never make this re
 
 ## Status: S1, the template runs on holon
 
-| Slice   | What                                                                                                  | State       |
-| ------- | ----------------------------------------------------------------------------------------------------- | ----------- |
-| S1      | template on `holon sidecar`, root without shell/files/egress, doctor, substrate eval, D13 grant check | this tree   |
-| S2a/S2b | intake + claim + record; plan + gates + verdict                                                       | not started |
-| S3      | build as a detached `holon factory` fanout                                                            | not started |
-| S4      | approvals on open/merge PR, verifier + critic                                                         | not started |
-| S5      | MCP channel for Claude Code, Linear connection                                                        | not started |
-| S6      | deployed mode, only if a run needs one                                                                | not started |
+| Slice | What | State |
+|---|---|---|
+| S1 | template on `holon sidecar`, root without shell/files/egress, doctor, substrate eval, D13 grant check | this tree |
+| S2a/S2b | intake + claim + record; plan + gates + verdict | not started |
+| S3 | build as a detached `holon factory` fanout | not started |
+| S4 | approvals on open/merge PR, verifier + critic | not started |
+| S5 | MCP channel for Claude Code, Linear connection | not started |
+| S6 | deployed mode, only if a run needs one | not started |
 
 ## Commands
 
