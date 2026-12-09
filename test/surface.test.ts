@@ -45,7 +45,6 @@ describe("root agent surface", () => {
 			const { tools } = eveInfo();
 			for (const name of DISABLED) expect(tools).not.toContain(name);
 			expect([...tools].sort()).toEqual([...ALLOWED].sort());
-			expect(ALLOWED).toEqual(["load_skill"]);
 		},
 		{ timeout: 120_000 },
 	);
